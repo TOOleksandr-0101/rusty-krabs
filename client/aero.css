@@ -1,0 +1,290 @@
+/* Water light is an optional layer on the painted street. */
+#skin[aria-pressed='false'] {
+  --face: #b1bebd;
+  --shade: #75758a;
+}
+#skin[aria-pressed='true'] {
+  --face: #84fff1;
+  --shade: #00aacd;
+}
+@media (max-width: 390px) {
+  #manage .icon {
+    display: none;
+  }
+  #manage {
+    padding-inline: 13px;
+    font-size: 17px;
+  }
+  .instruments {
+    gap: 4px;
+  }
+  .dial {
+    width: 37px;
+    height: 37px;
+  }
+  nav.wrap {
+    gap: 4px;
+  }
+}
+
+#waterlight {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.aero #waterlight.ready {
+  opacity: 1;
+}
+.aero .ocean:not(:has(.ready))::after,
+.aero .landing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 52% 0%, #fffbd382, transparent 33%),
+    repeating-conic-gradient(
+      from 139deg at 52% -35%,
+      transparent 0deg 5deg,
+      #b9ffff3b 7deg 9deg,
+      transparent 10deg 18deg
+    ),
+    linear-gradient(#009bce77, transparent 52%, #00528c38 79%, transparent 85%);
+  mask-image: linear-gradient(black, transparent 99%);
+}
+
+/* The brass casing stays dry. Only the lenses catch a reflection. */
+.aero .dial::before {
+  background:
+    radial-gradient(ellipse 80% 47% at 42% 0%, #fffc, #fff6 95%, #fff1 100%),
+    linear-gradient(0deg, var(--shade), var(--face) 80%);
+  box-shadow:
+    inset 0 -3px 4px #193663aa,
+    inset 0 2px #ffffe6,
+    inset 0 0 0 1px #bcffff;
+}
+.aero .dial::after {
+  content: '';
+  position: absolute;
+  inset: 20% auto auto 27%;
+  width: 19%;
+  height: 9%;
+  rotate: -26deg;
+  border-radius: 80%;
+  background: #fffe;
+  box-shadow: 0 0 4px white;
+}
+.aero .sign img {
+  filter: drop-shadow(0 5px 0 #0e37843b) drop-shadow(0 9px 9px #04568455);
+}
+.aero .night .sign img {
+  filter: drop-shadow(0 3px 13px #50cfff9e);
+}
+.aero .night .ocean {
+  filter: hue-rotate(36deg) brightness(0.48) saturate(1.55) brightness(.97);
+}
+.aero .vent::before {
+  content: '';
+  position: absolute;
+  left: 12%;
+  bottom: 1%;
+  width: 80%;
+  height: 11%;
+  border-radius: 50%;
+  background: #1754786b;
+  filter: blur(6px);
+  z-index: -1;
+}
+.aero .vent {
+  isolation: isolate;
+}
+.aero body:not(.night) .glass {
+  mix-blend-mode: normal;
+  overflow: hidden;
+  opacity: 1;
+  box-shadow:
+    inset 3px 4px 7px #04124989,
+    inset -3px -5px 6px #40ffda9e,
+    0 1px 3px #bdfff777;
+  background:
+    radial-gradient(ellipse 70% 42% at 42% 4%, #fff9, #cefffd44 92%, transparent 97%),
+    linear-gradient(165deg, #65eaff55, #153aca40 55%, #0be8dc78);
+}
+.aero .glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+      115deg,
+      transparent 38%,
+      #fffa 39% 42%,
+      transparent 43% 45%,
+      #fff8 46% 51%,
+      transparent 52%
+    )
+    100% 0/300% 100%;
+  animation: sun-sweep 9s ease-in-out infinite;
+}
+.aero .glass.right::before {
+  animation-delay: -0.6s;
+}
+.aero .night .glass::before {
+  display: none;
+}
+.aero .vent:hover .glass {
+  filter: brightness(1.21);
+}
+@keyframes sun-sweep {
+  0%,
+  27% {
+    background-position: 100% 0;
+  }
+  53%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+.aero .hero .bubbles i::before,
+.aero #dive .bubbles i {
+  border: 1px solid #efffffd6;
+  box-shadow:
+    inset 1px 2px 2px #fff9,
+    inset -2px -2px 3px #4982ff77,
+    1px 2px 3px #00459055;
+  background:
+    radial-gradient(ellipse 12% 7% at 67% 13%, white 55%, #fff0),
+    radial-gradient(ellipse 30% 15% at 38% 16%, #fffe 12%, #fff5 72%, transparent 80%),
+    radial-gradient(ellipse 22% 9% at 60% 89%, #ffeefc, transparent),
+    radial-gradient(ellipse at 48% 49%, #00bcd610 36%, #1787e239 51%, #dcddffbd 65%, #98e1ff 70%),
+    conic-gradient(from 24deg, #ffbaff48, #23d2fd38, #cc64ff69, #26ffcc30, #ffff954d, #ffbaff48);
+}
+
+/* A shaft of sunlight continues past the counter onto the painted boards. */
+.aero body {
+  background:
+    radial-gradient(ellipse 75% 54% at 46% 36%, #17dccc45, transparent 78%),
+    linear-gradient(
+      119deg,
+      transparent 22%,
+      #47ece822 31%,
+      transparent 34% 36%,
+      #46daea15 38%,
+      transparent 48%
+    ),
+    linear-gradient(90deg, #00173485, transparent 26% 74%, #00143178);
+}
+.aero body.night {
+  background: radial-gradient(ellipse at 52% 56%, #143a8c69, #020d2f9e);
+}
+.aero .rail {
+  filter: drop-shadow(0 5px 0 #00193477) drop-shadow(0 13px 9px #00173170);
+}
+.aero #heading {
+  filter: drop-shadow(1px 5px 0 #02142877);
+}
+.aero .filters {
+  text-shadow: 0 2px 1px #022332;
+}
+.aero .chip[aria-pressed='true'] {
+  text-shadow: 0 1px #fffeab;
+}
+.aero .chip[aria-pressed='true']::before {
+  background: linear-gradient(169deg, #fff6b6 4%, #ffdc56 46%, #ffb61f 48%, #ffdc31 86%);
+}
+.aero .search {
+  background:
+    linear-gradient(170deg, #72f6ff3b 0%, #9fedf925 41%, transparent 42%),
+    linear-gradient(#02273eaa, #048da472);
+  box-shadow:
+    inset 0 2px 5px #02162acd,
+    inset 0 -2px 6px #3ceafa61,
+    0 2px 0 #00162b;
+  border: 2px solid #78cdcf;
+  color: #fcffe8;
+  backdrop-filter: blur(3px);
+}
+.aero .search input::placeholder {
+  color: #e2fffa;
+}
+.aero .search:focus-within {
+  border-color: #ffe061;
+  box-shadow: 0 0 0 3px #ffe06140;
+}
+.aero .toggle input {
+  background: linear-gradient(#03273c, #02627a);
+  box-shadow:
+    0 1px 0 #7fe1ef,
+    inset 0 2px 4px #0e1b2d;
+}
+.aero .toggle input:checked {
+  background: linear-gradient(#16a991, #4affb0);
+}
+.aero .toggle input::after {
+  background: radial-gradient(circle at 32% 25%, white 12%, #dafaff 34%, #7cdee5 73%, #2078a3);
+  box-shadow: 0 1px 2px #081635;
+}
+.aero .card::before {
+  background:
+    radial-gradient(ellipse at 49% 37%, #fffdeaab 8%, transparent 62%),
+    repeating-conic-gradient(from 12deg at 49% 39%, transparent 0deg 12deg, #fffde853 13deg 23deg),
+    color-mix(in srgb, var(--stock) 94%, transparent);
+}
+.aero .card::after {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--accent) 56%, transparent);
+  background:
+    linear-gradient(
+        113deg,
+        transparent 39%,
+        #ffffff49 40% 43%,
+        transparent 44% 46%,
+        #ffffff70 47% 52%,
+        transparent 53%
+      )
+      90% 0/245% 100%,
+    linear-gradient(156deg, #ffffff63, #fff2 31%, transparent 31.5%);
+  box-shadow:
+    inset 0 2px 1px #fff9,
+    0 1px #fff7;
+  transition: background-position 0.72s ease-out;
+  z-index: 3;
+  mask-image: linear-gradient(black 55%, #000a 77%, black 99%);
+}
+.aero .card:is(:hover, :focus-visible)::after {
+  background-position:
+    8% 0,
+    0 0;
+}
+.aero .info .arrow svg {
+  background-image: linear-gradient(166deg, #fff8, #fff3 47%, transparent 50%);
+  box-shadow:
+    inset 0 -3px 1px #1912344a,
+    0 1px #fffd;
+}
+.aero #item::backdrop,
+.aero #secret::backdrop {
+  backdrop-filter: blur(5px) saturate(1.18);
+  background: #001c3a96;
+}
+.aero .hatch div {
+  position: relative;
+}
+.aero .hatch div::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 76% 41% at 45% 0%, #fffff873, transparent 90%),
+    linear-gradient(
+      142deg,
+      transparent 13%,
+      #fff5 14% 16%,
+      transparent 17% 19%,
+      #fff3 20% 23%,
+      transparent 24%
+    );
+  box-shadow: inset 0 0 18px #06155d99;
+}

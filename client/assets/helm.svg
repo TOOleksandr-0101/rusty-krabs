@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -300 600 600">
+  <defs>
+    <linearGradient id="wood">
+      <stop stop-color="#8d4224"/><stop offset=".24" stop-color="#ffb447"/>
+      <stop offset=".57" stop-color="#d57924"/><stop offset=".82" stop-color="#ac521e"/><stop offset="1" stop-color="#753329"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".25" y2="1">
+      <stop stop-color="#fff89c"/><stop offset=".29" stop-color="#ffcb32"/>
+      <stop offset=".7" stop-color="#ed8117"/><stop offset="1" stop-color="#b84419"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx=".38" cy=".28" r=".72">
+      <stop stop-color="white"/><stop offset=".52" stop-color="#fff79a"/><stop offset="1" stop-color="#ffbb2b"/>
+    </radialGradient>
+    <g id="grip" stroke="#271827" stroke-width="4" stroke-linejoin="round">
+      <path fill="url(#wood)" d="M-14-239L-12-257Q-24-285-9-293Q0-298 10-292Q24-284 12-257L14-239Z"/>
+      <path fill="none" stroke="#ffe48b" stroke-linecap="round" stroke-width="3" d="M-9-270Q-14-285-5-288"/>
+      <path fill="none" stroke="#773521" stroke-width="2" d="M6-288Q11-281 5-268L4-256M-2-278L-3-267"/>
+      <path fill="url(#gold)" d="M-14-258Q0-255 14-258Q21-257 17-248Q0-245-17-248Q-21-257-14-258Z"/>
+    </g>
+    <g id="spokes">
+      <use href="#grip" transform="rotate(18)"/><use href="#grip" transform="rotate(54)"/>
+      <use href="#grip" transform="rotate(90)"/><use href="#grip" transform="rotate(126)"/>
+      <use href="#grip" transform="rotate(162)"/>
+    </g>
+    <g id="bulb">
+      <circle cy="-235" r="11" fill="#fbca58"/>
+      <circle cy="-236" r="9" fill="url(#lamp)" stroke="#57252a" stroke-width="3"/>
+      <ellipse cx="-2" cy="-239" rx="3" ry="2" fill="#fff"/>
+    </g>
+    <g id="row">
+      <use href="#bulb"/><use href="#bulb" transform="rotate(12)"/><use href="#bulb" transform="rotate(24)"/>
+      <use href="#bulb" transform="rotate(36)"/><use href="#bulb" transform="rotate(48)"/>
+    </g>
+  </defs>
+  <use href="#spokes"/><use href="#spokes" transform="rotate(180)"/>
+  <circle r="254" fill="url(#gold)" stroke="#28182a" stroke-width="6"/>
+  <circle r="250" fill="none" stroke="#ffeda3" stroke-width="3"/>
+  <circle r="244" fill="#a54a21" stroke="#55232a" stroke-width="3"/>
+  <circle r="235" fill="none" stroke="#e68128" stroke-width="14" stroke-dasharray="45 4"/>
+  <circle r="224" fill="#ffd04b" stroke="#56202a" stroke-width="3"/>
+  <circle r="216" fill="#193246" stroke="#311c2b" stroke-width="5"/>
+  <use href="#row"/><use href="#row" transform="rotate(60)"/><use href="#row" transform="rotate(120)"/>
+  <use href="#row" transform="rotate(180)"/><use href="#row" transform="rotate(240)"/><use href="#row" transform="rotate(300)"/>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 350">
+  <!-- Inky's apron, curled feet and coffee arm. The working arm follows the helm separately. -->
+  <g id="apron" stroke="#261731" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    <path fill="#743993" d="M104 258C51 254 41 301 27 278C22 268 7 277 13 293C27 325 62 303 90 292C83 325 125 341 146 299Q199 355 216 309Q273 334 282 291C284 277 270 272 265 281Q240 301 217 253Z"/>
+    <path fill="#c26ada" d="M97 249C40 259 72 326 31 302C9 290 8 326 44 330C84 335 84 295 111 295Q100 337 125 342C153 352 177 328 151 319Q139 317 148 300Q177 298 181 321C187 348 246 344 249 318C251 301 239 304 229 310C206 321 227 268 199 248Z"/>
+    <path fill="#ffabd0" stroke-width="3" d="M20 307Q40 335 69 305C64 333 15 330 20 307ZM113 302C108 334 135 344 156 324Q155 343 128 341Q105 337 113 302ZM190 323Q219 342 245 313Q241 336 211 335Q195 333 190 323Z"/>
+    <path fill="#40bfb7" d="M104 174Q82 181 62 211L86 235L88 270Q147 293 218 266L215 231L241 216Q234 173 192 169Z"/>
+    <path fill="#108195" stroke="none" d="M195 191L196 271L215 264L213 218L230 207Q220 191 195 191Z"/>
+    <path fill="#fff1cb" d="M108 177L91 265Q126 278 184 268L174 183L164 184L167 226L110 227L120 181Z"/>
+    <path fill="#de4232" d="M123 200Q95 179 102 215Q106 224 124 212Q153 232 145 197Q139 188 123 200Z"/>
+    <circle cx="124" cy="206" r="7" fill="#ffae32" stroke-width="3"/>
+    <path fill="#ffcb38" stroke-width="3" d="M118 239L158 237L159 256L119 258Z"/>
+    <text x="139" y="253" transform="rotate(-3 139 253)" fill="#331731" stroke="none" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="900">INKY</text>
+    <path fill="#ae58cb" d="M217 217Q213 260 250 256Q284 256 280 213L260 206Q251 242 239 211Z"/>
+    <g transform="rotate(7 238 212)">
+      <path fill="none" stroke-width="14" d="M259 190C301 182 293 232 260 223"/>
+      <path fill="none" stroke="#fff1ce" stroke-width="6" d="M259 190C301 182 293 232 260 223"/>
+      <path fill="#ffedcc" d="M201 181L207 233Q238 249 265 230L268 180Z"/>
+      <path fill="#edbd89" stroke="none" d="M211 219Q236 238 262 212L262 229Q236 244 210 231Z"/>
+      <ellipse cx="234" cy="181" rx="34" ry="9" fill="#542327" stroke-width="4"/>
+      <path stroke="#f18341" stroke-width="3" d="M214 181Q231 175 245 180"/>
+      <path fill="#ef4832" stroke-width="3" d="M222 199L227 225L234 216L240 225L248 199L238 203L234 194L229 204Z"/>
+    </g>
+    <path fill="#c26ada" d="M274 234C293 222 280 194 264 196C247 197 253 209 262 213Q244 220 256 234Q264 241 274 234Z"/>
+    <path fill="none" d="M263 213L269 214" stroke-width="3"/>
+    <path fill="#fdf0c8" d="M210 213L241 201L247 216L214 230Z"/>
+    <path d="M71 195L97 218L83 242L54 219Z" fill="#fff3cc"/>
+  </g>
+
+  <g id="head" stroke="#261731" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    <path fill="currentColor" d="M61 102C37 50 98 17 169 36C260 60 258 116 214 155C197 171 194 197 161 198Q99 206 71 175Q39 175 42 143Q41 113 61 102Z"/>
+    <path fill="#48153e" fill-opacity=".32" stroke="none" d="M60 170Q114 189 166 169C205 148 233 85 188 47C255 75 250 115 210 157Q182 217 107 191Q79 184 71 172Z"/>
+    <g fill="#8b419e" stroke="none">
+      <ellipse cx="193" cy="91" rx="11" ry="13"/><ellipse cx="213" cy="103" rx="6" ry="8"/>
+      <circle cx="188" cy="114" r="5"/><circle cx="212" cy="77" r="4"/>
+    </g>
+    <path fill="none" stroke="#ffcbeb" stroke-width="7" d="M76 83Q83 70 101 70"/>
+    <path fill="#ffe7b6" d="M93 87C66 72 35 91 38 122C41 155 82 158 101 132L108 103Z"/>
+    <path fill="#ffefc2" d="M98 116C109 71 182 83 180 126C177 164 110 168 98 135Z"/>
+    <path stroke="#74327c" stroke-width="4" fill="none" d="M53 151Q65 159 78 154M120 162Q142 171 161 155"/>
+  </g>
+  <g id="gaze" fill="#241733">
+    <ellipse cx="64" cy="126" rx="7" ry="11"/><ellipse cx="126" cy="132" rx="8" ry="12"/>
+    <g fill="#fff"><circle cx="61" cy="122" r="2.7"/><circle cx="123" cy="128" r="3"/></g>
+  </g>
+  <g id="expression" stroke="#261731" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    <path fill="#b568c7" d="M35 113Q65 115 101 126Q107 84 75 83Q42 79 35 113Z"/>
+    <path fill="#b568c7" d="M97 126Q142 127 184 115C176 71 98 78 97 126Z"/>
+    <path stroke-width="3" fill="none" d="M65 99L86 107M114 111Q129 103 155 104"/>
+    <path fill="#ffdf74" stroke-width="3" d="M181 147L234 92L240 94L239 101L190 153L177 158Z"/>
+    <path d="M226 100L235 108" stroke-width="4"/>
+    <path fill="#ff7057" d="M70 62Q122 38 195 75L205 55Q140 17 76 32Z"/>
+    <path fill="#fff6db" d="M76 44L65 9Q138 2 216 37L198 66Q137 34 76 44Z"/>
+    <path fill="#ffc492" stroke-width="3" d="M198 66L190 40L216 37Z"/>
+    <path fill="none" stroke="#e84536" d="M82 32Q121 26 181 47"/>
+    <path fill="none" stroke-width="3" d="M74 19L88 29M193 39L183 54"/>
+  </g>
+  <g id="bored" stroke="#261731" stroke-linecap="round" stroke-width="5">
+    <path stroke-width="7" d="M49 79Q69 71 95 93M111 95Q131 78 165 80" fill="none"/>
+  </g>
+  <g id="pout" stroke="#261731" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    <path fill="#ffb368" d="M77 170Q97 144 132 176L108 173Q97 184 90 172Z"/>
+    <path d="M82 169Q101 164 126 174M134 172L138 179" fill="none" stroke-width="3"/>
+  </g>
+  <g id="scowl" stroke="#261731" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M38 71Q58 61 96 110M109 111Q150 69 179 75" stroke-width="10"/>
+    <path d="M89 74L100 88L114 73" stroke-width="3"/>
+  </g>
+  <g id="teeth" stroke="#261731" stroke-width="4" stroke-linejoin="round">
+    <path fill="#fff9d6" d="M74 177Q90 145 124 163Q145 171 138 184Q100 172 74 181Z"/>
+    <path fill="none" stroke-width="2" d="M77 175Q95 161 137 177M91 162L88 177M106 159L104 178M122 162L121 179"/>
+  </g>
+  <g id="yell" stroke="#261731" stroke-width="5" stroke-linejoin="round">
+    <path fill="#481636" d="M66 176Q69 155 102 154C138 156 152 188 132 197Q95 209 70 188Z"/>
+    <path fill="#fc6772" stroke-width="3" d="M71 186Q83 171 99 182Q116 180 126 197Q88 204 71 186Z"/>
+    <path fill="#fffce4" stroke-width="3" d="M73 164Q96 144 125 164Q99 172 73 164Z"/>
+  </g>
+  <g id="vein" stroke="#fff7c5" stroke-width="5" stroke-linecap="round" fill="none" transform="translate(202 94) rotate(16)">
+    <path d="M-17-4Q-5-3-5-17M5-17Q4-4 18-4M18 5Q4 4 5 17M-6 17Q-5 5-17 4"/>
+  </g>
+  <g id="puff" stroke-linejoin="round" stroke="#37213d" stroke-width="4">
+    <path fill="#fff9dc" d="M0 0Q12-20 33-26C27-35 33-46 47-42C55-61 80-53 80-35C93-30 87-9 71-12Q62 2 47-12Q29-18 0 0Z"/>
+    <path fill="none" stroke="#e7b9a8" stroke-width="5" stroke-linecap="round" d="M42-23Q49-26 56-20Q60-15 66-22"/>
+  </g>
+</svg>

@@ -1,0 +1,1232 @@
+.bubbles i {
+  position: absolute;
+  left: var(--x);
+  bottom: var(--y);
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+#dive {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: #057c9f;
+  margin: 0;
+  border-radius: 0;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+#skip {
+  position: absolute;
+  bottom: max(6%, 24px);
+  right: 6%;
+  background: var(--paper);
+}
+#dive[open] {
+  animation: reveal 0.6s 3.1s both;
+}
+#dive::backdrop {
+  background: transparent;
+}
+.water {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 300%;
+  background: linear-gradient(#82deff 8%, #fff7c3 16%, #23ded8 17%, #007cb8 35%, #044863 60%, #09bcd2 86%);
+  animation: descend 2.9s cubic-bezier(0.52, 0.02, 0.19, 1) both;
+}
+.surface {
+  position: absolute;
+  top: 24%;
+  width: 100%;
+  height: 8%;
+  background: url(assets/surface.svg) center top/auto 100% repeat-x;
+  mask-image: linear-gradient(#000 40%, transparent);
+}
+
+.rays {
+  position: absolute;
+  top: 24%;
+  height: 45%;
+  width: 100%;
+  fill: #a9ffff36;
+  mask-image: linear-gradient(black, transparent);
+}
+.landing {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 37%;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 6vh;
+  mask-image: linear-gradient(transparent, #000 24%);
+}
+.landing img {
+  width: min(66%, 85vh);
+  animation: arrive 1.3s 1.8s both;
+}
+#dive .bubbles i {
+  bottom: -60px;
+  animation: rise 1.55s var(--delay) linear infinite;
+}
+.school {
+  position: absolute;
+  top: 46%;
+  width: 100%;
+  animation: swim 3.2s linear both;
+}
+.school i {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 8vmin;
+  height: 4vmin;
+  background: #05486a99;
+  clip-path: polygon(0 10%, 25% 42%, 52% 4%, 76% 12%, 100% 48%, 80% 85%, 55% 96%, 25% 59%, 0 90%, 6% 50%);
+}
+.kelp {
+  pointer-events: none;
+  position: absolute;
+  bottom: -5%;
+  width: 26%;
+  height: 85%;
+  fill: #075766;
+  animation: kelp 3.1s ease-in-out both;
+}
+.kelp.right {
+  right: 0;
+  scale: -1 1;
+  animation-delay: 0.2s;
+  fill: #064554;
+}
+@keyframes descend {
+  to {
+    transform: translateY(-66.6667%);
+  }
+}
+@keyframes rise {
+  to {
+    transform: translate(3vw, calc(-100dvh - 65px));
+  }
+}
+@keyframes swim {
+  from {
+    transform: translateX(-42%);
+  }
+  to {
+    transform: translateX(110%);
+  }
+}
+@keyframes kelp {
+  from {
+    transform: translateY(180%);
+  }
+  to {
+    transform: translateY(60%);
+  }
+}
+@keyframes arrive {
+  from {
+    transform: scale(0.67);
+    opacity: 0;
+  }
+}
+@keyframes reveal {
+  to {
+    opacity: 0;
+  }
+}
+/* The title and the diner are independent of the painted backdrop. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: clamp(405px, 36vw, 585px);
+  background: #1be1ed;
+}
+.ocean,
+.bubbles,
+.scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ocean,
+.landing {
+  background: url(assets/town.webp) center bottom/100% 100% no-repeat;
+}
+.scene {
+  width: min(79%, 1220px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 1%;
+}
+.sign {
+  width: 43%;
+  margin: 0 0 3.7% 4.2%;
+  transform: rotate(-4deg);
+}
+.sign img {
+  display: block;
+  width: 100%;
+}
+
+/* The shell drifts continuously, even while the film pops and reforms. */
+.hero .bubbles i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.hero .bubbles i::before,
+#dive .bubbles i {
+  background:
+    radial-gradient(ellipse at 32% 19%, #fff 6%, #fff8 12%, transparent 18%),
+    radial-gradient(circle at 52% 55%, #80ffe036 50%, #f8ceffc4 68%, #61d9ff88);
+  border: 1.5px solid #fff9;
+  box-shadow:
+    1px 1px 0 1px #286ac566,
+    inset 2px -3px 2px #84a9fd8c;
+}
+.current {
+  position: absolute;
+  top: 30%;
+  width: 100%;
+  height: 28%;
+  background: url(assets/town.webp) center top/100% auto no-repeat;
+  mask-image: linear-gradient(transparent, black 21%, transparent 65%);
+  opacity: 0.36;
+}
+@media (max-width: 1020px) {
+  .hero {
+    height: 44vw;
+  }
+  .scene {
+    width: 85%;
+  }
+  .sign {
+    width: 43%;
+    margin-top: 3%;
+  }
+}
+@media (max-width: 740px) {
+  .hero {
+    height: clamp(498px, 115vw, 580px);
+  }
+  .scene {
+    width: 100%;
+    padding: 78px 0 36px;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+
+  .sign {
+    margin: 0;
+    align-self: center;
+    width: auto;
+    height: 49%;
+    max-width: 86%;
+    transform: translateX(-4%) rotate(-3deg);
+  }
+  .sign img {
+    height: 100%;
+    object-fit: contain;
+  }
+  .landing img {
+    width: 92%;
+  }
+}
+
+/* A stream of rising air from the periscope. */
+.vent {
+  position: relative;
+  align-self: end;
+  width: 50%;
+  margin-bottom: 2.4%;
+}
+.vent img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+/* The illustration already contains three bubbles. Hide just that corner
+   while moving a copy of the painted bubble along the same diagonal. */
+@media (prefers-reduced-motion: no-preference) {
+  .vent img {
+    clip-path: polygon(
+      0 0,
+      17.86% 0,
+      17.86% 13.9%,
+      20.63% 18.34%,
+      31% 18.34%,
+      31% 0,
+      100% 0,
+      100% 100%,
+      0 100%
+    );
+  }
+}
+.vent i {
+  position: absolute;
+  pointer-events: none;
+  left: 16.45%;
+  top: 13.65%;
+  width: 5.36%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  /* 60px square centred at (244, 101) in the 1120 × 747 drawing. */
+  background: url(assets/shack.webp) 20.19% 10.33% / 1866.67% auto no-repeat;
+  animation: escape 3.9s linear infinite;
+}
+.vent i + i {
+  animation-delay: -1.3s;
+}
+.vent i + i + i {
+  animation-delay: -2.6s;
+}
+@keyframes escape {
+  from {
+    transform: scale(0.18);
+    opacity: 0;
+  }
+  20% {
+    transform: translate(48%, -47%) scale(0.87);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(113%, -112%) scale(0.93);
+  }
+  78% {
+    transform: translate(176%, -178%) scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: translate(226%, -216%) scale(0.34);
+    opacity: 0;
+  }
+}
+
+/* Size the flow against the scene, not the entire browser window. */
+.hero .bubbles {
+  container-type: size;
+}
+.hero .bubbles i {
+  --size: clamp(10px, var(--diameter), 78px);
+  --sway: min(2.5cqw, 46px);
+  --inset: calc(var(--sway) + var(--size) / 2 + 3px);
+  left: clamp(var(--inset), var(--x), 100% - var(--inset));
+  bottom: auto;
+  top: 100%;
+  margin-left: calc(var(--size) / -2);
+  pointer-events: auto;
+  cursor: crosshair;
+  animation: current var(--period) ease-in-out var(--delay) infinite alternate;
+}
+.hero .bubbles i.middle {
+  --sway: min(1cqw, 14px);
+  --size: clamp(10px, var(--diameter), 34px);
+}
+@keyframes current {
+  from {
+    translate: calc(-1 * var(--sway)) 0;
+  }
+  to {
+    translate: var(--sway) 0;
+  }
+}
+@media (max-width: 740px) {
+  .hero .bubbles i {
+    --size: clamp(10px, calc(var(--diameter) * 1.65), 36px);
+    --sway: min(1.6cqw, 10px);
+  }
+  .hero .bubbles i.middle {
+    display: none;
+  }
+}
+.hero .bubbles i.popping {
+  animation-play-state: paused;
+  pointer-events: none;
+}
+.hero .bubbles i.popping::before {
+  animation: pop 0.32s ease-out both;
+}
+.hero .bubbles i.popping::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-conic-gradient(transparent 0 43deg, white 44deg 49deg, transparent 50deg 60deg);
+  mask: radial-gradient(transparent 48%, black 50% 66%, transparent 69%);
+  animation: droplets 0.31s ease-out both;
+}
+@keyframes pop {
+  23% {
+    transform: scale(1.14);
+  }
+  62%,
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+@keyframes droplets {
+  from {
+    transform: scale(0.7);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+@media (max-width: 1020px) {
+  .vent {
+    margin-bottom: 3%;
+  }
+}
+@media (max-width: 740px) {
+  .vent {
+    width: auto;
+    height: 50%;
+    aspect-ratio: 1.5;
+    margin: 0;
+    align-self: center;
+    transform: translateX(9%);
+  }
+  .vent img {
+    width: 100%;
+    height: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vent i {
+    display: none;
+  }
+  .hero .bubbles i {
+    top: var(--still);
+    pointer-events: none;
+  }
+}
+@media (max-width: 740px) {
+  .ocean {
+    background-size: 110% 48%;
+  }
+  .ocean::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 32%;
+    background: url(assets/town.webp) center top/auto 145% no-repeat;
+    mask-image: linear-gradient(black 76%, transparent);
+  }
+  .landing {
+    background-size: auto 100%;
+  }
+}
+
+/* Opening shot and layers moving at different depths. */
+.island {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 26%;
+  background: #0062b6 url(assets/island.webp) 28% center/cover no-repeat;
+}
+.shoal {
+  position: absolute;
+  inset: 31% 0 48%;
+}
+.shoal i,
+.drifters i {
+  position: absolute;
+  width: 8%;
+  aspect-ratio: 11/12;
+  left: 16%;
+  top: 25%;
+  background: url(assets/jelly.svg) center/contain no-repeat;
+  animation: drift 5s ease-in-out alternate infinite;
+}
+.shoal i:nth-child(2),
+.drifters i:nth-child(2) {
+  left: 26%;
+  top: 8%;
+  width: 4%;
+  animation-delay: -2s;
+}
+.shoal i:nth-child(3),
+.drifters i:nth-child(3) {
+  left: 79%;
+  top: 42%;
+  width: 5.5%;
+  animation-delay: -3.5s;
+}
+@keyframes drift {
+  from {
+    transform: translate(0, 11%) rotate(-12deg);
+  }
+  to {
+    transform: translate(25%, -30%) rotate(10deg);
+  }
+}
+.flags {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -1%;
+  width: min(35%, 580px);
+  aspect-ratio: 700/120;
+  background: url(assets/flags.svg) center top/100% auto no-repeat;
+  filter: drop-shadow(0 2px #02536c46);
+}
+.garden {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    url(assets/coral-left.webp) -3% bottom/15% auto no-repeat,
+    url(assets/coral-right.webp) 103% bottom/14% auto no-repeat;
+}
+.vent :is(.entrance, button) {
+  pointer-events: auto;
+}
+.vent {
+  transition: transform 0.24s;
+  transform-origin: bottom;
+}
+.entrance:focus-visible {
+  outline-offset: 0;
+}
+.glass,
+.lights {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.48s;
+  pointer-events: none;
+}
+.glass {
+  top: 58%;
+  width: 12%;
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 48% 60%, #ffffab, #ffd23e 60%, #ff9e00);
+  mix-blend-mode: screen;
+  box-shadow:
+    0 0 14px 5px #ff9700,
+    0 0 32px #ffe272;
+}
+.glass.left {
+  left: 27.4%;
+  transform: rotate(19deg);
+}
+.glass.right {
+  left: 75.8%;
+  transform: rotate(11deg);
+}
+.lights {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #ffed82;
+  filter: drop-shadow(0 0 10px #ffc200);
+}
+.vent:is(:hover, :focus-within) .lights,
+.vent:is(:hover, :focus-within) .glass {
+  opacity: 0.8;
+}
+
+/* Keep the foreground at full brightness in both shifts. */
+.ocean {
+  filter: brightness(0.97);
+}
+/* Night shift */
+.ocean,
+.garden,
+.vent img,
+.flags,
+.sign img {
+  transition: filter 0.65s;
+}
+.night .ocean {
+  filter: hue-rotate(31deg) brightness(0.52) saturate(1.8) brightness(0.97);
+}
+.night .garden {
+  filter: hue-rotate(-16deg) saturate(1.25) brightness(0.71);
+}
+.night .vent img {
+  filter: brightness(0.77) saturate(1.26);
+}
+.night .sign img {
+  filter: drop-shadow(0 2px 18px #47f9fd9e);
+}
+.night .lights,
+.night .glass,
+.night .drifters,
+.night .plankton {
+  opacity: 1;
+}
+.night .vent:hover .lights {
+  stroke: white;
+}
+.drifters,
+.plankton {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.drifters i {
+  left: 6%;
+  top: 32%;
+  width: 5%;
+  filter: drop-shadow(0 0 14px #ff87ed);
+}
+.drifters i:nth-child(2) {
+  left: 49%;
+  top: 47%;
+  width: 3%;
+}
+.drifters i:nth-child(3) {
+  left: 88%;
+  top: 28%;
+  width: 4%;
+}
+.plankton {
+  background:
+    radial-gradient(circle at 40% 15%, #feffd3 1px, #faf67e44 2px, transparent 5px) 0 0 /111px 67px,
+    radial-gradient(circle at 85% 64%, #c9ffe8 1px, #b7fffe44 2px, transparent 4px) 0 0 /79px 151px,
+    linear-gradient(#09134794 0, transparent 90%);
+}
+.night .drifters i {
+  animation-duration: 3.8s;
+}
+
+/* Finn peeks over the bamboo counter. */
+#pick {
+  position: absolute;
+  bottom: -1%;
+  left: max(3.7%, calc(50% - 695px));
+  width: clamp(110px, 12.8%, 206px);
+  transform-origin: 50% 100%;
+  transition: transform 0.2s;
+}
+#pick img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#pick span {
+  position: absolute;
+  width: max-content;
+  bottom: 22%;
+  left: 91%;
+  color: #17254a;
+  background: #fff8d9;
+  font: clamp(18px, 1.8vw, 29px)/1.1 var(--display);
+  border: 3px solid #111d32;
+  border-radius: 55% 47% 54% 48%/56% 48% 54% 45%;
+  box-shadow:
+    1px 4px #1b2535,
+    inset 0 -4px #edcd8c;
+  transform: rotate(-5deg);
+  padding: 0.33em 0.76em 0.55em;
+}
+#pick span::before,
+#pick span::after {
+  content: '';
+  position: absolute;
+  right: 95%;
+  top: 23%;
+  width: 0.86em;
+  height: 0.68em;
+  clip-path: polygon(0 0, 100% 14%, 90% 100%);
+  background: #111d32;
+}
+#pick span::after {
+  background: #fff8d9;
+  right: 91%;
+  top: 29%;
+  width: 0.73em;
+  height: 0.53em;
+}
+#pick:hover,
+#pick:focus-visible {
+  transform: translateY(-3%) rotate(-3deg);
+}
+#pick:hover span {
+  color: #b3281c;
+  background: #fff082;
+}
+@media (max-width: 1020px) {
+  #pick {
+    left: 1%;
+    width: 14%;
+  }
+  #pick span {
+    bottom: 21%;
+    padding: 0.34em 0.6em 0.45em;
+  }
+  .flags {
+    width: 32%;
+  }
+}
+@media (max-width: 740px) {
+  .island {
+    background-size: auto 100%;
+    background-position: 16% center;
+  }
+  .flags {
+    width: 36%;
+    top: -4px;
+  }
+  #pick {
+    width: min(25%, 130px);
+    left: 1%;
+    bottom: -1%;
+  }
+  #pick span {
+    bottom: 103%;
+    left: 1%;
+    padding: 0.47em 0.48em 0.6em;
+    max-width: 98%;
+    font-size: 18px;
+  }
+  #pick span::before,
+  #pick span::after {
+    right: 39%;
+    top: 92%;
+    transform: rotate(66deg);
+  }
+  #pick span::after {
+    top: 86%;
+    right: 41%;
+  }
+  .garden {
+    background-size:
+      19% auto,
+      20% auto;
+  }
+  .shoal i {
+    width: 18%;
+  }
+  .drifters i {
+    width: 11%;
+  }
+  .drifters i:nth-child(2) {
+    left: 8%;
+    top: 16%;
+    width: 5%;
+  }
+  .drifters i:nth-child(3) {
+    top: 45%;
+    width: 9%;
+  }
+}
+@media (max-width: 520px) {
+  .flags {
+    display: none;
+  }
+  #pick span {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 741px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ocean {
+    inset: -1% -1.5%;
+    translate: var(--depth, 0px) 0;
+    transition:
+      translate 0.7s ease-out,
+      filter 0.65s;
+  }
+  .garden {
+    translate: calc(-0.7 * var(--depth, 0px)) 0;
+    transition:
+      translate 0.38s ease-out,
+      filter 0.65s;
+  }
+  .flags {
+    translate: calc(-0.32 * var(--depth, 0px)) 0;
+    transition: translate 0.6s ease-out;
+  }
+}
+#dive .bubbles {
+  animation: submerge 0.65s both;
+}
+@keyframes submerge {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@media (max-width: 375px) {
+  .vent {
+    height: 46%;
+  }
+  .scene {
+    padding-bottom: 35px;
+  }
+  #pick {
+    bottom: 0.5%;
+  }
+  #pick span {
+    font-size: 15px;
+  }
+}
+
+/* Independent portholes sit above the entrance link. */
+.entrance {
+  position: absolute;
+  inset: 0;
+}
+#red-hatch {
+  position: absolute;
+  left: 13.57%;
+  top: 71.3%;
+  translate: -50% -50%;
+  width: 7%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+/* Keep the glass aligned to the illustration while enlarging the tap target. */
+#red-hatch::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: max(100%, 44px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+#red-hatch span {
+  position: absolute;
+  inset: 16% 24%;
+  border-radius: 50%;
+  transform: rotate(16deg);
+}
+#red-hatch:is(:hover, :focus-visible) span {
+  box-shadow:
+    0 0 12px 3px #59eaff,
+    inset 0 0 5px 1px white;
+}
+#red-hatch.found span {
+  background: #062f47 url(assets/guest.webp) 52% 29% / 200% auto no-repeat;
+  box-shadow: inset 0 0 5px #71eeff;
+}
+#knock {
+  position: absolute;
+  left: 81.8%;
+  top: 68%;
+  translate: -50% -50%;
+  width: 16%;
+  aspect-ratio: 1;
+  min-width: 44px;
+  border-radius: 50%;
+  cursor: help;
+}
+#knock span {
+  position: absolute;
+  inset: 9% 10%;
+  border-radius: 50%;
+  overflow: hidden;
+  transform: rotate(12deg);
+  transition: box-shadow 0.22s;
+}
+#knock:is(:hover, :focus-visible) span {
+  box-shadow:
+    0 0 14px 4px #fff888,
+    inset 0 0 0 2px white;
+}
+#knock.found span {
+  background:
+    linear-gradient(135deg, transparent 32%, #fff7 33% 40%, transparent 41%),
+    url(assets/thomas.webp) center 27%/130% auto no-repeat,
+    #95e1f6;
+  box-shadow: inset 2px 1px 4px #123b58a6;
+}
+#knock::after {
+  content: '';
+  position: absolute;
+  left: 60%;
+  top: 7%;
+  width: 43%;
+  aspect-ratio: 1;
+  background: white;
+  clip-path: polygon(50% 0%, 58% 38%, 100% 50%, 60% 56%, 50% 100%, 41% 58%, 0 50%, 42% 40%);
+  animation: glint 5.2s ease-in-out infinite;
+  opacity: 0;
+}
+@keyframes glint {
+  0%,
+  24%,
+  55%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  34%,
+  46% {
+    opacity: 1;
+    transform: scale(1.1) rotate(20deg);
+  }
+  39% {
+    opacity: 0.48;
+    transform: scale(0.6);
+  }
+}
+#secret {
+  width: min(420px, 92vw);
+  max-width: 92vw;
+  max-height: 95dvh;
+  border: none;
+  overflow: auto;
+  background: transparent;
+  color: #183e57;
+  padding: 12px 12px 18px;
+  text-align: center;
+}
+#secret::backdrop {
+  background: #002548bf;
+}
+#secret[open] {
+  animation: stamp 0.25s ease-out;
+}
+#secret .close {
+  background: #fff;
+  top: 5%;
+  right: 7%;
+  width: 42px;
+  height: 42px;
+}
+#secret .close:hover {
+  background: #ffdc59;
+}
+.hatch {
+  margin: auto;
+  position: relative;
+  width: min(94%, 48dvh);
+  aspect-ratio: 1;
+  border: 3px solid #163450;
+  border-radius: 50%;
+  padding: 8%;
+  padding: min(8%, 4.2dvh);
+  background:
+    radial-gradient(circle at 75% 20%, #fff8, transparent 35%),
+    conic-gradient(#78d7e2, #1574a3, #125983, #73d7e5, #1d6181, #7cede3, #78d7e2);
+  box-shadow:
+    inset 0 4px 0 #e3ffff,
+    inset 0 -6px 0 #094060,
+    0 4px 0 #102847;
+}
+.hatch::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-conic-gradient(#132d46 0deg 3deg, transparent 3deg 30deg);
+  mask: radial-gradient(circle, transparent 61%, black 61.5% 65%, transparent 65.5%);
+}
+.hatch div {
+  overflow: hidden;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid #143749;
+  background: repeating-conic-gradient(from 9deg at 50% 58%, #ffe388 0deg 11deg, #ffbb53 11deg 22deg);
+  box-shadow:
+    inset 0 6px 10px #82400f91,
+    0 3px 0 #c5ffff;
+}
+.hatch img {
+  display: block;
+  width: 93%;
+  height: auto;
+  margin: 4% auto 0;
+}
+.guest .hatch img {
+  width: 100%;
+  margin: 0;
+}
+#secret.guest .confession {
+  background: linear-gradient(#102f52, #07192f);
+  color: #ecffff;
+  border-color: #63d9ff;
+  box-shadow:
+    inset 0 0 15px #348eff80,
+    0 4px 0 #072540;
+}
+.guest #secret-name {
+  color: #a9f6ff;
+  text-shadow: 0 0 12px #298eff;
+}
+.confession {
+  margin: -10% auto 0;
+  border: 3px solid #173750;
+  background: linear-gradient(#fffef3, #fff1c9);
+  border-radius: 28px;
+  position: relative;
+  padding: 18px 12px 20px;
+  box-shadow: 0 5px #102847;
+}
+#secret-name {
+  font: clamp(30px, 7vw, 44px)/1 var(--display);
+  color: #733675;
+}
+#excuse {
+  margin: 11px 0 16px;
+  font: clamp(18px, 5vw, 23px) Boogaloo;
+}
+#promise {
+  margin: auto;
+  font: 21px Boogaloo;
+}
+
+.entrance:not(:focus-visible) {
+  clip-path: polygon(
+    1% 66%,
+    16% 46%,
+    8% 22%,
+    19% 15%,
+    29% 36%,
+    37% 27%,
+    39% 0,
+    77% 0,
+    82% 32%,
+    91% 52%,
+    91% 92%,
+    49% 99%,
+    1% 89%
+  );
+}
+/* The two hinged leaves share the painted door's exact crop. */
+.doorway {
+  position: absolute;
+  left: 48.2%;
+  top: 59.55%;
+  width: 16.15%;
+  height: 25.1%;
+  border-radius: 47% 47% 0 0 / 35% 35% 0 0;
+  clip-path: polygon(0 0, 100% 0, 97% 97%, 1% 100%);
+  overflow: hidden;
+  perspective: 180px;
+  background: #ffc553 url(assets/counter.svg) center/100% 100%;
+  box-shadow:
+    inset 0 0 0 2px #43262a,
+    inset 0 2px 12px #632526;
+  opacity: 0;
+  transition: opacity 0.06s 0.34s;
+}
+.doorway::before,
+.doorway::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 50.3%;
+  height: 100%;
+  background: url(assets/shack.webp) 52.42% 79.5% / 1231% 398.4% no-repeat;
+  transform-origin: left;
+  transition:
+    transform 0.38s cubic-bezier(0.25, 0.78, 0.4, 1),
+    filter 0.35s;
+}
+.doorway::after {
+  right: 0;
+  background-position-x: 61.22%;
+  transform-origin: right;
+}
+.entrance::after {
+  content: '';
+  position: absolute;
+  inset: 77% 30% 0 41%;
+  clip-path: polygon(34% 0, 70% 0, 100% 100%, 0 100%);
+  background: linear-gradient(#fffab4, #ffdb6b7a 64%, transparent);
+  opacity: 0;
+  transition: opacity 0.38s;
+}
+.entrance:is(:hover, :focus-visible, :active, .entering) .doorway {
+  opacity: 1;
+  transition-delay: 0s;
+}
+.entrance:is(:hover, :focus-visible, :active, .entering) .doorway::before {
+  transform: rotateY(76deg);
+  filter: brightness(0.7);
+}
+.entrance:is(:hover, :focus-visible, :active, .entering) .doorway::after {
+  transform: rotateY(-76deg);
+  filter: brightness(0.7);
+}
+.entrance:is(:hover, :focus-visible, :active, .entering)::after {
+  opacity: 0.77;
+}
+.night .entrance:is(:hover, :focus-visible, :active, .entering) .doorway {
+  filter: brightness(1.25);
+}
+
+/* Distant silhouettes swim behind the lettering and the building. */
+.passers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.whale,
+.minnows {
+  position: absolute;
+  width: clamp(130px, 15%, 305px);
+  aspect-ratio: 3;
+  top: 56%;
+  left: 0;
+  opacity: 0.42;
+  animation: crossing 25s -7s linear infinite;
+}
+.whale {
+  top: 28%;
+  background: url(assets/whale.svg) center/contain no-repeat;
+  width: clamp(210px, 31%, 610px);
+  opacity: 0.19;
+  animation: deep-swim 85s -55s linear infinite;
+}
+.minnows i {
+  position: absolute;
+  width: 22%;
+  aspect-ratio: 2.2;
+  animation: fin 1.4s ease-in-out infinite alternate;
+}
+.minnows i::before,
+.minnows i::after {
+  content: '';
+  position: absolute;
+  inset: 7% 0 5% 20%;
+  background: #006493;
+  clip-path: polygon(
+    0 51%,
+    19% 23%,
+    32% 21%,
+    22% 0,
+    59% 12%,
+    82% 25%,
+    100% 49%,
+    86% 73%,
+    52% 94%,
+    36% 79%,
+    20% 78%
+  );
+}
+.minnows i::after {
+  inset: 15% 75% 15% 0;
+  transform-origin: right;
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 17% 50%);
+  animation: flick 0.36s ease-in-out infinite alternate;
+}
+.minnows i:nth-child(2) {
+  left: 34%;
+  top: -35%;
+  scale: 0.72;
+  animation-delay: -1s;
+}
+.minnows i:nth-child(3) {
+  left: 29%;
+  top: 49%;
+  scale: 0.82;
+  animation-delay: -0.4s;
+}
+.minnows i:nth-child(4) {
+  left: 60%;
+  top: 5%;
+  animation-delay: -0.8s;
+}
+.minnows i:nth-child(5) {
+  left: 76%;
+  top: 63%;
+  scale: 0.6;
+  animation-delay: -0.2s;
+}
+.night .passers {
+  filter: brightness(0.45);
+}
+.flags {
+  transform-origin: 50% 0;
+  animation: sway 5s ease-in-out alternate infinite;
+}
+.drifters i {
+  transition:
+    translate 0.7s ease-out,
+    filter 0.45s;
+}
+@keyframes sway {
+  from {
+    rotate: -0.8deg;
+  }
+  to {
+    rotate: 1deg;
+  }
+}
+@keyframes crossing {
+  0% {
+    transform: translate(-110%, 0);
+  }
+  41% {
+    transform: translate(47vw, -50%);
+  }
+  82%,
+  100% {
+    transform: translate(105vw, 8%);
+  }
+}
+@keyframes deep-swim {
+  0% {
+    transform: translate(104vw, 0) rotate(-3deg);
+  }
+  22%,
+  100% {
+    transform: translate(-105%, -54%) rotate(5deg);
+  }
+}
+@keyframes fin {
+  to {
+    transform: translateY(28%) rotate(6deg);
+  }
+}
+@keyframes flick {
+  to {
+    transform: scaleX(0.46) skewY(12deg);
+  }
+}
+@media (max-width: 740px) {
+  .minnows {
+    top: 58%;
+  }
+  .whale {
+    top: 44%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .passers {
+    display: none;
+  }
+}
+
+/* A nearby cursor startles the jellyfish without blocking the entrance. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .night .drifters i {
+    pointer-events: auto;
+  }
+  .night .drifters i:hover {
+    filter: drop-shadow(0 0 9px #fff) drop-shadow(0 0 22px #ff6edd) brightness(1.18);
+    translate: 0 -18%;
+  }
+}

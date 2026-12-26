@@ -1,0 +1,410 @@
+/* House recipes use independently drawn ingredients. */
+.layers {
+  position: absolute;
+  width: 100%;
+  height: 97%;
+  inset: 1% 0 auto;
+  stroke: #451e0a;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(1px 4px 2px #64290847);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.layers use {
+  transform: translateY(var(--fold));
+  transition: transform 0.42s cubic-bezier(0.18, 0.88, 0.39, 1.21);
+}
+.card .layers {
+  height: 64%;
+  top: 2%;
+  left: -3%;
+}
+.art:has(.layers) img {
+  transition:
+    opacity 0.15s,
+    transform 0.29s;
+}
+.art.unstacked .layers {
+  opacity: 1;
+}
+.art.unstacked .layers use {
+  transform: none;
+}
+.art.unstacked img {
+  opacity: 0;
+}
+.layer-switch {
+  position: absolute;
+  right: 3%;
+  bottom: 6%;
+  z-index: 2;
+  padding: 7px 13px;
+  font: 20px Boogaloo;
+  color: #143244;
+  background: #fff5cd;
+  border: 2px solid;
+  border-radius: 30px;
+  box-shadow: 0 3px #143244;
+  rotate: -3deg;
+}
+.layer-switch:hover,
+.layer-switch[aria-pressed='true'] {
+  background: #ffe44d;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover .layers {
+    opacity: 1;
+  }
+  .card:hover .layers use {
+    transform: none;
+  }
+  .card:hover .art:has(.layers) img {
+    opacity: 0;
+  }
+}
+@media (max-width: 480px) {
+  #item .art:has(.layers) {
+    aspect-ratio: 1.5;
+  }
+  .layer-switch {
+    font-size: 17px;
+    padding: 6px 10px;
+    right: 2%;
+  }
+  .art:has(.layers) .status {
+    font-size: 13px;
+    padding: 4px 8px;
+    left: 6px;
+    top: 8px;
+  }
+  .art.unstacked .layers {
+    height: 84%;
+    top: 9%;
+    left: 0;
+  }
+  .art.unstacked .status {
+    font-size: 12px;
+    padding: 3px 5px;
+  }
+  .art.unstacked .layer-switch {
+    font-size: 15px;
+    padding: 6px 7px;
+  }
+}
+.notice-art {
+  display: block;
+  width: min(188px, 55vw);
+  margin: 0 auto;
+  filter: drop-shadow(0 6px 2px #00234445);
+}
+#results:has(.notice-art) {
+  padding-block: 25px 42px;
+  gap: 10px;
+}
+#results .notice-message {
+  max-width: 50ch;
+  overflow-wrap: anywhere;
+}
+#error .notice-art {
+  width: 128px;
+}
+#editor:not([hidden]) ~ #error .notice-art {
+  width: 64px;
+}
+#error:has(.notice-art) {
+  text-align: center;
+}
+#results .btn {
+  margin-top: 6px;
+}
+
+/* Reef Radio and the staff photograph live on the counter below the menu. */
+#music {
+  --face: #ffc5a5;
+  --shade: #fd7053;
+}
+#music[aria-pressed='true'] {
+  --face: #fff781;
+  --shade: #ffb12a;
+}
+#music[aria-pressed='true'] .icon {
+  animation: rhythm 0.7s ease-in-out infinite alternate;
+}
+@keyframes rhythm {
+  from {
+    rotate: -8deg;
+  }
+  to {
+    rotate: 9deg;
+  }
+}
+#music span {
+  left: auto;
+  right: -34px;
+  translate: none;
+}
+@media (max-width: 1060px) and (min-width: 741px) {
+  .instruments {
+    gap: 5px;
+  }
+  .dial {
+    width: 45px;
+    height: 45px;
+  }
+}
+@media (max-width: 440px) {
+  .instruments {
+    gap: 4px;
+  }
+  .dial {
+    width: clamp(34px, 9.4vw, 41px);
+    height: clamp(34px, 9.4vw, 41px);
+  }
+  .dial .icon {
+    width: 19px;
+    height: 19px;
+  }
+  #manage .icon {
+    display: none;
+  }
+  #manage {
+    font-size: 17px;
+    padding-inline: 12px;
+  }
+  nav.wrap {
+    gap: 3px;
+  }
+}
+@media (max-width: 350px) {
+  .instruments {
+    gap: 2px;
+  }
+  #manage {
+    font-size: 16px;
+    padding-inline: 10px;
+  }
+}
+.manager .after-hours {
+  display: none;
+}
+.after-hours {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(25px, 5vw, 75px);
+  margin: 0 auto 52px;
+}
+#award {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 21px 16px 14px;
+  color: #55261a;
+  rotate: -2deg;
+  background: repeating-linear-gradient(176deg, #87431d 0 10px, #9c5422 12px 22px, #824023 24px);
+  border-radius: 8px;
+  border: 3px solid #211325;
+  box-shadow:
+    inset 0 3px #ffb24c,
+    inset 0 -4px #441c15,
+    0 6px #061529aa;
+  transition: rotate 0.3s;
+}
+#award:hover {
+  rotate: 0deg;
+}
+.portrait {
+  position: relative;
+  flex: none;
+  width: clamp(91px, 10vw, 127px);
+  aspect-ratio: 1;
+  background: repeating-conic-gradient(#ffe878 0 12deg, #ffb840 13deg 24deg);
+  border: 4px solid #ffcf43;
+  box-shadow:
+    0 0 0 2px #522018,
+    0 3px 0 2px #55210f;
+  rotate: -4deg;
+  overflow: hidden;
+}
+.portrait img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 6%;
+  object-fit: contain;
+}
+.portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    138deg,
+    transparent 18%,
+    #fff5 19% 24%,
+    transparent 25% 27%,
+    #fff4 28% 30%,
+    transparent 31%
+  );
+}
+.plaque {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  background: linear-gradient(125deg, #ffc14c, #fff2ab 38%, #ffdd7a 52%, #e59c29);
+  border: 2px solid #693314;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 2px #ffffbb,
+    0 3px #552114;
+  padding: 12px 18px;
+  font: clamp(17px, 1.8vw, 23px)/1 Boogaloo;
+}
+.plaque b {
+  font-weight: 400;
+}
+.plaque strong {
+  font: clamp(25px, 2.7vw, 36px)/1.1 Chewy;
+  color: #792e20;
+}
+.plaque em {
+  font: 17px Boogaloo;
+}
+.radio {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: clamp(312px, 38%, 430px);
+  gap: 6%;
+  padding: 14px 23px 16px;
+  border: 3px solid #21182c;
+  border-radius: 40px 39px 24px 28px;
+  background: linear-gradient(165deg, #ff9a6e, #ef5937 47%, #cd3329 48%, #aa2427);
+  box-shadow:
+    inset 0 4px #ffd69b,
+    inset 0 -6px #782632,
+    0 7px #061529a3;
+  rotate: 1.5deg;
+}
+.radio::before {
+  content: '';
+  position: absolute;
+  top: -19px;
+  left: 24%;
+  width: 52%;
+  height: 13px;
+  border: 7px solid #151b31;
+  border-radius: 16px 16px 0 0;
+  border-bottom: 0;
+  z-index: -1;
+}
+.speaker {
+  flex: 0 0 33%;
+  aspect-ratio: 1;
+  border: 6px solid #ffc349;
+  border-radius: 50%;
+  background:
+    radial-gradient(#111c33 2px, transparent 2.6px) 0 0/7px 7px,
+    #424662;
+  box-shadow:
+    0 0 0 3px #411f2b,
+    inset 0 4px 9px #04102b,
+    0 6px #751d1c;
+}
+.tuner {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+#station {
+  color: #fff2b8;
+  font: 29px/1.25 Chewy;
+  text-shadow: 2px 2px #80221c;
+  rotate: -2deg;
+}
+#track {
+  font: 20px Boogaloo;
+  background: #113d3f;
+  border: 2px solid #351a26;
+  border-radius: 7px;
+  margin: 5px 0 8px;
+  color: #b5ffe0;
+  padding: 4px;
+  box-shadow:
+    0 2px #ff9670,
+    inset 0 3px #001e29;
+}
+.playing #track {
+  color: #dafe80;
+  text-shadow: 0 0 6px #cefa63;
+}
+.playing .speaker {
+  animation: bass 0.625s ease-in-out infinite;
+}
+@keyframes bass {
+  20% {
+    scale: 1.035;
+  }
+}
+.tuning {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#play {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 2px solid #29182b;
+  border-radius: 50%;
+  color: #282138;
+  background: linear-gradient(#ffef97, #ffb52e);
+  box-shadow: 0 3px #401c2b;
+}
+#play::before {
+  content: '';
+  display: block;
+  margin: auto;
+  width: 16px;
+  height: 17px;
+  background: currentColor;
+  clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+}
+#play[aria-pressed='true']::before {
+  clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%);
+}
+#volume {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  accent-color: #ffdf56;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .after-hours {
+    flex-direction: column;
+    gap: 50px;
+  }
+  #award,
+  .radio {
+    width: min(100%, 408px);
+  }
+  #award {
+    padding-inline: 10px;
+    gap: 7px;
+  }
+  .plaque {
+    padding: 10px 4px;
+  }
+  .plaque em {
+    font-size: 15px;
+  }
+  .portrait {
+    width: 29%;
+  }
+}

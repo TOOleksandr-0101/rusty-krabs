@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110">
+  <!-- Reusable illustrations for the six house sandwiches. -->
+  <g id="bun">
+    <path fill="currentColor" d="M10 87C14 14 181 12 190 86C193 106 175 94 166 97S143 101 127 97S102 102 88 98S66 96 53 99S31 95 21 98Q7 101 10 87Z"/>
+    <g fill="#fff7d1" stroke-width="1.7">
+      <ellipse cx="49" cy="65" rx="3" ry="7" transform="rotate(45 49 65)"/>
+      <ellipse cx="78" cy="53" rx="3" ry="7" transform="rotate(34 78 53)"/>
+      <ellipse cx="108" cy="69" rx="3" ry="7" transform="rotate(-31 108 69)"/>
+      <ellipse cx="129" cy="48" rx="3" ry="7" transform="rotate(-39 129 48)"/>
+      <ellipse cx="155" cy="67" rx="3" ry="7" transform="rotate(-37 155 67)"/>
+    </g>
+    <path d="M23 77Q30 58 57 50Q36 63 32 76Z" fill="#fff9db" stroke="none"/>
+  </g>
+  <g id="bottom">
+    <path fill="currentColor" d="M13 62C16 45 186 44 188 64L184 82C179 109 25 111 17 83Z"/>
+    <ellipse cx="100" cy="62" rx="87" ry="13" fill="#ffe1a1"/>
+  </g>
+  <g id="beef">
+    <path fill="#813818" d="M7 82Q3 69 22 68Q33 61 47 65Q70 59 89 64Q100 56 128 63Q156 59 169 65Q194 63 193 80Q201 99 176 96Q149 102 135 98Q124 104 100 99Q78 105 68 99Q49 103 37 98Q12 101 7 88Z"/>
+    <path fill="none" stroke="#512515" stroke-width="5" d="M26 80l8 1m32 8 6-3m45-10 5 1m31 9 7-4"/>
+  </g>
+  <g id="greens">
+    <path fill="currentColor" d="M8 80Q3 70 22 73Q32 60 49 69Q65 59 81 69Q99 57 111 68Q131 60 149 71Q167 61 173 75Q195 72 192 86Q202 98 181 93Q171 103 157 96Q147 89 138 98Q126 107 114 97Q97 89 88 98Q74 106 61 97Q50 91 42 97Q30 105 24 95Q16 90 9 94Q-2 94 8 80Z"/>
+  </g>
+  <g id="cheese">
+    <path fill="#ffcb19" d="M6 76L91 61L195 77L140 88L112 105L73 87L41 91L8 86Z"/>
+    <path fill="none" stroke="#f1930d" d="M69 76L99 73L128 78"/>
+  </g>
+  <g id="tomato" fill="#ee3b27">
+    <ellipse cx="61" cy="85" rx="53" ry="15"/><ellipse cx="144" cy="83" rx="49" ry="14"/>
+    <path d="M24 84Q36 78 52 82M112 82l22-3" fill="none" stroke="#ffb778" stroke-width="5"/>
+  </g>
+  <g id="onion" fill="none" stroke-width="9" stroke="#83245a">
+    <ellipse cx="53" cy="83" rx="44" ry="11"/><ellipse cx="139" cy="78" rx="50" ry="13"/>
+    <ellipse cx="97" cy="91" rx="38" ry="10"/>
+    <g stroke="#ff9bd6" stroke-width="4">
+      <ellipse cx="53" cy="83" rx="44" ry="11"/><ellipse cx="139" cy="78" rx="50" ry="13"/>
+      <ellipse cx="97" cy="91" rx="38" ry="10"/>
+    </g>
+  </g>
+  <g id="fried">
+    <path fill="currentColor" d="M6 82Q0 70 17 68Q15 54 36 59Q48 50 59 56Q68 48 87 56Q110 46 127 57Q145 46 162 57Q184 52 182 64Q203 65 194 79Q201 91 183 92Q173 104 158 97Q141 103 129 96Q113 107 96 98Q76 105 65 96Q51 104 35 96Q10 101 15 90Q0 91 6 82Z"/>
+    <path stroke="#a14e11" stroke-width="5" fill="none" d="M23 78l5-7m24 12 6-5m33-13 5 2m35 19 7-6m32-11 4 4"/>
+  </g>
+  <g id="sauce">
+    <path fill="currentColor" d="M9 74C17 54 183 50 191 72Q194 86 174 81Q157 78 159 94C155 110 141 106 141 92Q142 79 122 82Q107 94 100 84L71 81Q59 82 57 93C54 109 41 101 41 92Q43 79 23 83Q5 86 9 74Z"/>
+  </g>
+  <g id="shrimp">
+    <g id="prawn" fill="#ffaf72">
+      <path d="M49 85C12 90 31 55 45 64L48 74Q71 72 59 62Q64 48 47 54C11 29-12 103 38 100Q55 100 49 85Z"/>
+      <path fill="none" stroke="#eb5c20" d="M11 76l15-2m-10 17 12-8m3-32 3 12"/>
+    </g>
+    <use href="#prawn" x="64"/><use href="#prawn" x="128"/>
+  </g>
+  <g id="avocado" fill="#b8dc3b">
+    <path d="M6 80Q56 84 91 60Q106 96 48 99Q11 101 6 80Z"/>
+    <path d="M96 69Q147 89 191 70Q188 107 134 98Q96 92 96 69Z"/>
+  </g>
+  <g id="rings" fill="none" stroke="#8c3d0b" stroke-width="19">
+    <ellipse cx="56" cy="76" rx="38" ry="13"/><ellipse cx="145" cy="73" rx="36" ry="12"/>
+    <g stroke="#ffae17" stroke-width="13"><ellipse cx="56" cy="76" rx="38" ry="13"/><ellipse cx="145" cy="73" rx="36" ry="12"/></g>
+  </g>
+  <g id="bacon">
+    <path fill="#cf441f" d="M5 72Q23 81 40 70T81 71T130 68T193 71L187 95Q160 79 139 94T91 94T47 94T5 98Z"/>
+    <path fill="none" stroke="#ffa66b" stroke-width="6" d="M15 85Q31 89 46 80T85 83T132 80T183 81"/>
+  </g>
+  <g id="chili">
+    <path fill="#dd2012" d="M52 80Q91 98 117 73C139 50 155 85 132 96Q85 116 52 80Z"/>
+    <path stroke="#738209" stroke-width="6" d="M137 73q13-4 14-16"/>
+  </g>
+  <g id="flag">
+    <path stroke-width="6" stroke="#935224" d="M97 100l6-58"/>
+    <path fill="#1e4e98" d="M104 43q21-8 41 1l-11 15 7 12q-18-10-40-3Z"/>
+    <path stroke="#fffde3" stroke-width="2" fill="none" d="M119 48v13m-7-6q5 12 14 0m-12-4h10"/>
+  </g>
+  <g id="pickles" fill="#93ab16">
+    <ellipse cx="54" cy="79" rx="44" ry="18"/><ellipse cx="147" cy="81" rx="43" ry="18"/>
+    <path d="M29 78l8 4m27-9 6 5m51 2 9 6m20-10 8 5" stroke="#ffed92" stroke-width="6"/>
+  </g>
+  <g id="pickle">
+    <path d="M99 43v66" stroke-width="6" stroke="#984822"/>
+    <path fill="#899c16" d="M56 63Q61 51 81 64Q101 76 122 59C151 43 155 84 128 94Q91 108 64 88Q51 77 56 63Z"/>
+    <path stroke="#e6f668" stroke-width="7" d="M68 70l6 2m36 7 12-5"/>
+  </g>
+</svg>

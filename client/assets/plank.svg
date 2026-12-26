@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 94" preserveAspectRatio="none">
+  <defs>
+    <g id="nail" stroke="#382120" stroke-width="2">
+      <circle r="6" fill="#57627a"/>
+      <path d="M-4 1A5 5 0 0 1 4-2" fill="none" stroke="#e8f4ea"/>
+    </g>
+  </defs>
+  <path stroke="#321d22" stroke-width="4" fill="#67301e" d="M4 13 335 5l9 14-6 61-7 7-129 1-15-5-5 6-169 1-9-9Z"/>
+  <path stroke="#45221a" stroke-width="3.5" stroke-linejoin="round" fill="#b95728" d="M4 6 140 8l28-1 7 4 7-5 160-3-5 28 9 5-9 41-136 3-9-6-8 6L4 82l6-23-5-12 30-4-31-1Z"/>
+  <path fill="#df7835" d="M7 8l130 2 30-1 8 6 9-7 155-3-3 9-118 2-96-1-55 1L7 23ZM11 59q33-18 92-5l-40 1-50 10Z"/>
+  <g stroke="#7f341d" stroke-width="2.4" fill="none" opacity=".7" stroke-linecap="round">
+    <path d="M12 31q34-12 83-8t61-4m30 7q51-6 84-4t65-7M40 43q24-7 62-6m119 23q42-9 76-2t35-1M9 72q18 2 40-8t54 1 68 3M215 70h54l45 2M282 38q18 7 32-3l22-5"/>
+    <ellipse cx="63" cy="69" rx="10" ry="3"/><ellipse cx="299" cy="31" rx="8" ry="3"/>
+  </g>
+  <path fill="#f7b14d" d="M8 8l104 3-65 2-36 6Zm199 2 130-4-4 5-20 3 6-4-47 3Z"/>
+  <use href="#nail" x="25" y="24"/><use href="#nail" x="316" y="61"/>
+</svg>

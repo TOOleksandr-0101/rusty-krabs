@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="42" viewBox="0 0 520 42">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#ffe299"/><stop offset=".2" stop-color="#ffca57"/><stop offset=".6" stop-color="#e69b31"/><stop offset=".74" stop-color="#c47425"/><stop offset=".9" stop-color="#b25823"/><stop offset="1" stop-color="#773b15"/>
+    </linearGradient>
+    <g id="joint">
+      <path stroke="#542818" stroke-width="2" fill="url(#gold)" d="M-12 7Q-2 21-13 35L8 37Q16 20 10 5Z"/>
+      <path stroke="#4a2218" fill="url(#gold)" stroke-width="2.4" d="M-10 6q10 15-3 29c-4 6 10 6 12 3q12-15 2-35C-3 0-12 1-10 6Z"/>
+      <path d="M-5 6l2 7" stroke="#fff3ae" stroke-linecap="round" stroke-width="3"/>
+    </g>
+    <g id="tie" stroke="#522718" stroke-width="2">
+      <rect x="-1" y="1" width="11" height="40" rx="5" fill="#e4ac55" transform="rotate(9 5 21)"/>
+      <path d="m2 6 7 5m-8 1 7 5m-9 2 8 5m-8 2 7 5m-9 1 7 5" stroke="#8b4f25" stroke-width="1.6"/>
+    </g>
+  </defs>
+  <path fill="url(#gold)" stroke="#412115" stroke-width="3" d="M-4 6Q38 7 69 5Q202 9 289 5Q395 7 446 5L524 6V35Q449 34 417 37Q352 33 269 36T64 35L-4 35Z"/>
+  <path fill="#fff1a5" d="M2 10L66 8L53 12L21 13ZM81 9Q150 9 268 11L184 14ZM306 9L398 11L341 14ZM424 9L507 10L454 14Z"/>
+  <path fill="#ad5726" d="M13 24L49 27L23 27ZM93 17L152 19L120 20ZM179 26L220 24L253 26ZM320 24L390 21L363 25ZM491 17L513 19L498 20Z"/>
+  <use href="#joint" x="72"/><use href="#joint" x="280"/><use href="#joint" x="457"/>
+  <use href="#tie" x="260"/><use href="#tie" x="269"/><use href="#tie" x="278"/><use href="#tie" x="287"/>
+</svg>

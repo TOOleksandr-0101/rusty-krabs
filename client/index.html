@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en" class="aero">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rusty Krabs — Underwater Burger Bar</title>
+    <link rel="icon" href="assets/crab.svg" />
+    <link rel="preload" href="assets/chewy.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      try {
+        if (localStorage.getItem('rustyKrabs.theme') === 'classic')
+          document.documentElement.classList.remove('aero');
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="ocean.css" />
+    <link rel="stylesheet" href="aero.css" />
+    <link rel="stylesheet" href="register.css" />
+    <link rel="stylesheet" href="specials.css" />
+    <link rel="stylesheet" href="wheel.css" />
+    <script type="module" src="app.js"></script>
+    <script type="module" src="dive.js"></script>
+    <script type="module" src="water.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="#home"><img src="assets/crab.svg" alt="" />Rusty Krabs</a>
+        <div class="instruments">
+          <button id="replay" class="dial" aria-label="Replay dive" title="Replay dive">
+            <svg class="icon"><use href="icons.svg#replay" /></svg><span>Replay dive</span>
+          </button>
+          <button id="shift" class="dial" aria-label="Night shift" aria-pressed="false" title="Night shift">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M21 14A9.6 9.6 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z" fill="#ffe470" />
+              <path d="M17 3v6M14 6h6" />
+            </svg>
+            <span>Night shift</span>
+          </button>
+          <button
+            id="sound"
+            class="dial"
+            aria-label="Sound effects"
+            aria-pressed="false"
+            title="Enable sound effects"
+          >
+            <svg class="icon" viewBox="0 0 24 24">
+              <path fill="#fff1b2" d="M2 9h4l6-5v16l-6-5H2Z" />
+              <path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+              <path class="off" d="m16 9 6 6m0-6-6 6" />
+            </svg>
+            <span>Sound off</span>
+          </button>
+          <button id="skin" class="dial" type="button" aria-label="Underwater lighting" aria-pressed="true">
+            <svg class="icon" viewBox="0 0 28 28">
+              <path d="M14 2C11 7 5 12 5 17a9 9 0 1 0 18 0c0-5-6-10-9-15Z" fill="#65e7ff" />
+              <path d="M9 18q0-3 3-6" stroke="white" stroke-width="3" />
+              <path d="M22 3v6m-3-3h6" />
+            </svg>
+            <span>Water light</span>
+          </button>
+          <button
+            id="music"
+            class="dial"
+            type="button"
+            aria-label="Background music"
+            aria-pressed="false"
+            title="Play Reef Radio"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 17V6l12-3v12M8 10l12-3" />
+              <ellipse cx="5" cy="18" rx="3.2" ry="2.8" fill="currentColor" />
+              <ellipse cx="17" cy="16" rx="3.2" ry="2.8" fill="currentColor" />
+            </svg>
+            <span>Play Reef Radio</span>
+          </button>
+        </div>
+        <a id="manage" class="btn dark" href="#manage">
+          <svg class="icon"><use href="icons.svg#sliders" /></svg><span>Manage menu</span>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-label="Rusty Krabs">
+        <div class="ocean" aria-hidden="true"><canvas id="waterlight"></canvas></div>
+        <div class="plankton" aria-hidden="true"></div>
+        <div class="passers" aria-hidden="true">
+          <div class="minnows"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="whale"></div>
+        </div>
+        <div class="flags" aria-hidden="true"></div>
+        <div class="drifters" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="bubbles" aria-hidden="true"></div>
+        <div class="scene">
+          <h1 class="sign">
+            <img src="assets/title.webp" alt="Rusty Krabs Burger Bar" fetchpriority="high" />
+          </h1>
+          <div class="vent">
+            <img
+              width="1120"
+              height="747"
+              src="assets/shack.webp"
+              alt="Our submarine diner on the reef"
+              fetchpriority="high"
+            /><i></i><i></i><i></i> <b class="glass left"></b><b class="glass right"></b>
+            <svg class="lights" viewBox="0 0 1536 1024" aria-hidden="true">
+              <path
+                d="M274 549Q690 395 1344 534"
+                stroke-dasharray="1 48"
+                stroke-linecap="round"
+                stroke-width="16"
+                fill="none"
+              />
+            </svg>
+            <a class="entrance" href="#menu" aria-label="Enter the diner and browse burgers">
+              <span class="doorway" aria-hidden="true"></span>
+            </a>
+            <button
+              id="red-hatch"
+              aria-label="Knock on the little porthole on the red hull"
+              aria-haspopup="dialog"
+              aria-controls="secret"
+            >
+              <span></span>
+            </button>
+            <button
+              id="knock"
+              aria-label="Knock on the right porthole"
+              aria-haspopup="dialog"
+              aria-controls="secret"
+            >
+              <span></span>
+            </button>
+          </div>
+        </div>
+        <div class="garden" aria-hidden="true"></div>
+        <button
+          id="pick"
+          hidden
+          aria-label="Surprise me! Spin Finn’s Lucky Wheel"
+          aria-haspopup="dialog"
+          aria-controls="wheel"
+        >
+          <img src="assets/finn.webp" alt="" width="410" height="410" />
+          <span>Surprise me!</span>
+        </button>
+      </section>
+      <div class="rail" aria-hidden="true"></div>
+      <section class="wrap" id="menu" aria-labelledby="heading">
+        <div class="register">
+          <div class="heading">
+            <h2 id="heading">Our Menu</h2>
+            <div id="display" role="status" aria-atomic="true">
+              <span>Showing <b id="shown">–</b></span>
+              <span>Available <b id="stock">–</b></span>
+              <span>Sold out <b id="out">–</b></span>
+            </div>
+            <button class="btn" id="add" hidden>
+              <svg class="icon"><use href="icons.svg#plus" /></svg>Add burger
+            </button>
+          </div>
+          <div class="filters">
+            <label class="search"
+              ><svg class="icon"><use href="icons.svg#search" /></svg
+              ><input type="search" id="search" aria-label="Search burgers" placeholder="Search burgers…"
+            /></label>
+            <div id="categories" role="group" aria-label="Categories"></div>
+            <label class="toggle"><input type="checkbox" id="available" role="switch" />Available only</label>
+          </div>
+        </div>
+        <div id="results" role="status"></div>
+        <div id="burgers"></div>
+      </section>
+      <aside class="wrap after-hours" aria-label="At the diner">
+        <button id="award" type="button" aria-haspopup="dialog" aria-controls="secret">
+          <span class="portrait"
+            ><img src="assets/thomas.webp" alt="" loading="lazy" width="610" height="610"
+          /></span>
+          <span class="plaque"
+            ><b>Employee of the Month</b><strong>Sponge Thomas</strong
+            ><em>Quality control · One bite at a time</em></span
+          >
+        </button>
+        <section class="radio" aria-labelledby="station">
+          <div class="speaker" aria-hidden="true"></div>
+          <div class="tuner">
+            <h2 id="station">Reef Radio</h2>
+            <p id="track">Tidepool Swing</p>
+            <div class="tuning">
+              <button id="play" type="button" aria-label="Play music" aria-pressed="false"></button>
+              <input id="volume" type="range" min="0" max="100" value="36" aria-label="Music volume" />
+            </div>
+          </div>
+        </section>
+      </aside>
+      <audio id="song" preload="none" src="assets/tidepool.mp3" loop></audio>
+    </main>
+    <p class="demo" hidden>Demo menu · Changes stay in this tab</p>
+    <footer class="wrap">
+      <img src="assets/crab.svg" alt="" />Rusty Krabs <button id="up">Back to top ↑</button>
+    </footer>
+
+    <dialog id="wheel" aria-labelledby="wheel-title">
+      <button class="close" aria-label="Close wheel">
+        <svg class="icon"><use href="icons.svg#close" /></svg>
+      </button>
+      <div class="wheel-stage">
+        <h2 id="wheel-title">Finn’s Lucky Wheel</h2>
+        <div class="helm" aria-hidden="true">
+          <div class="wheel-rim">
+            <div class="rotor">
+              <div class="slices"></div>
+            </div>
+          </div>
+          <div class="hub"><img src="assets/crab.svg" alt="" /></div>
+          <svg class="needle" viewBox="0 0 80 96">
+            <path
+              d="M40 92Q30 74 11 48C-13 13 24 3 40 4S93 13 69 48Q50 74 40 92Z"
+              fill="#ee3925"
+              stroke="#261832"
+              stroke-width="5"
+            />
+            <path
+              d="M14 28Q18 10 45 12"
+              fill="none"
+              stroke="#ffb584"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <path d="M58 51L40 83L30 63Z" fill="#ac2320" />
+            <circle cx="40" cy="34" r="15" fill="#ffcf2a" stroke="#4d252a" stroke-width="4" />
+            <circle cx="35" cy="29" r="5" fill="#fffade" />
+          </svg>
+          <svg class="inky" viewBox="0 0 600 600">
+            <g class="cashier">
+              <use href="assets/inky.svg#apron" />
+              <g class="grumble">
+                <use href="assets/inky.svg#head" />
+                <use class="pupils" href="assets/inky.svg#gaze" />
+                <use href="assets/inky.svg#expression" />
+                <use class="brows" href="assets/inky.svg#bored" />
+                <use class="mouth" href="assets/inky.svg#pout" />
+                <use class="vein" href="assets/inky.svg#vein" />
+                <g class="fumes">
+                  <use href="assets/inky.svg#puff" x="226" y="98" />
+                  <use href="assets/inky.svg#puff" transform="translate(50 80) scale(-.82 .82)" />
+                </g>
+              </g>
+              <path
+                class="steam"
+                d="M250 171q-12-9 1-21t2-21m14 35q-5-8 2-13"
+                fill="none"
+                stroke="white"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
+            </g>
+            <g fill="none" stroke-linecap="round">
+              <defs><path id="tentacle" /></defs>
+              <use href="#tentacle" stroke="#261731" stroke-width="29" />
+              <use href="#tentacle" stroke="#c878de" stroke-width="21" />
+              <use
+                href="#tentacle"
+                stroke="#ffbddc"
+                stroke-width="6"
+                stroke-dasharray="2 14"
+                transform="translate(0 5)"
+              />
+            </g>
+            <g class="grip" stroke="#261731" stroke-width="4" stroke-linejoin="round">
+              <path
+                fill="#c878de"
+                d="M13 7C10 22-18 24-21 3C-25-13-4-21 10-16C19-13 16-3 9-3L-5 0Q-1 5 9 1"
+              />
+              <path fill="none" stroke="#ffbce1" stroke-linecap="round" d="M-14 5Q-12 12-3 13" />
+            </g>
+          </svg>
+          <span class="remark"></span>
+        </div>
+        <div id="wheel-result" role="status" aria-atomic="true"></div>
+        <div class="wheel-controls">
+          <button id="skip-spin" class="btn">Skip spin</button>
+          <button id="respin" class="btn" hidden>Spin again</button>
+          <button id="see-pick" class="btn" hidden>See burger</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="secret" aria-labelledby="secret-name" aria-describedby="excuse">
+      <button class="close" aria-label="Close porthole">
+        <svg class="icon"><use href="icons.svg#close" /></svg>
+      </button>
+      <div class="hatch">
+        <div>
+          <img width="610" height="610" alt="" />
+        </div>
+      </div>
+      <div class="confession">
+        <h2 id="secret-name"></h2>
+        <p id="excuse"></p>
+        <button class="btn" id="promise"></button>
+      </div>
+    </dialog>
+    <dialog id="item" aria-labelledby="title">
+      <button class="close" aria-label="Close">
+        <svg class="icon"><use href="icons.svg#close" /></svg>
+      </button>
+      <div id="photo"></div>
+      <div class="content">
+        <p id="chosen" hidden>Finn’s pick!</p>
+        <h2 id="title"></h2>
+        <p id="description"></p>
+        <form id="editor" hidden>
+          <label>Name<input name="name" required /></label>
+          <label>Description<textarea name="description" rows="3" required></textarea></label>
+          <div class="pair">
+            <label>Price (₸)<input name="price" type="number" min="0" step="any" required /></label>
+            <label>Category<input name="category" list="types" required /></label>
+            <datalist id="types"></datalist>
+          </div>
+          <label>Image URL or path<input name="image" required placeholder="assets/classic.webp" /></label>
+          <div id="pictures" role="group" aria-label="Choose an illustration"></div>
+          <label class="toggle"
+            ><input name="available" type="checkbox" role="switch" checked />Available</label
+          >
+        </form>
+        <div role="alert" id="error"></div>
+        <div id="actions"></div>
+        <button class="btn" id="another" hidden>Pick another</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <dialog id="dive" aria-label="Diving to the diner">
+      <div class="water" aria-hidden="true">
+        <div class="island"></div>
+        <div class="surface"></div>
+        <div class="current"></div>
+        <svg class="rays" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M40 0h16L6 100h-40ZM59 0h4L35 100H21ZM70 0h12l16 100H72Z" />
+        </svg>
+        <div class="school"></div>
+        <div class="shoal" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="landing"><img src="assets/shack.webp" alt="" /></div>
+      </div>
+      <div class="bubbles" aria-hidden="true"></div>
+      <button id="skip" class="btn">
+        Skip dive <svg class="icon"><use href="icons.svg#arrow" /></svg>
+      </button>
+    </dialog>
+  </body>
+</html>
