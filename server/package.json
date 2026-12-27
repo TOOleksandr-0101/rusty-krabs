@@ -2,6 +2,7 @@
   "name": "rusty-krabs-server",
   "version": "1.0.0",
   "scripts": {
+    "test": "node --test",
     "start": "node src/server.js",
     "dev": "node --watch src/server.js"
   },
