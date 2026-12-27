@@ -87,6 +87,22 @@ Set `PORT` to override the default port of `3000`. For example, run `PORT=4000 n
 
 **Every restart restores the six original burgers.** This includes restarts triggered by `node --watch`.
 
+## Testing
+
+After `npm ci`, run the suite from `server/`.
+
+```bash
+npm test
+```
+
+All **33 tests passed** on Node.js 26.13.0. The suite uses only Node's built-in `node:test`, `node:assert/strict` and `fetch`.
+
+- [Model](server/tests/model.test.js) (10) covers search, ID allocation and menu changes.
+- [REST API](server/tests/api.test.js) (16) checks all five routes, validation, response bodies and static serving.
+- [Middleware](server/tests/middleware.test.js) (7) checks logging, ID validation and error handling.
+
+The HTTP tests start their own server on a free loopback port and close it when done. Each test runs against an isolated menu, so the menu in a running app stays unchanged.
+
 ## REST API
 
 Base URL: `http://localhost:3000/api/burgers`
@@ -219,6 +235,7 @@ rusty-krabs/
 │   └── assets/            Illustrations, fonts and audio
 ├── docs/assets/           README banner and screenshots
 ├── server/
+│   ├── tests/             Model, HTTP and middleware tests
 │   ├── package.json       Scripts and dependencies
 │   ├── package-lock.json  Locked dependency versions for npm ci
 │   └── src/
