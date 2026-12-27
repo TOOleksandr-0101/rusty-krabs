@@ -253,4 +253,4 @@ rusty-krabs/
 | Contributor | GitHub | Contributions |
 | --- | --- | --- |
 | Oleksandr Kolpakov | [@TOOleksandr-0101](https://github.com/TOOleksandr-0101) | Guest menu, staff register, animations, Express setup, logging, ID checks and error handling |
-| Tole Kabyl-Tileu | [@Masterok556](https://github.com/Masterok556) | Burger model, search, CRUD controllers, input validation, routing and REST documentation |
+| Marx Verstappen | [@Masterok556](https://github.com/Masterok556) | Burger model, search, CRUD controllers, input validation, routing and REST documentation |
